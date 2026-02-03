@@ -1,0 +1,62 @@
+*{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.app {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.prompt-input input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color : var(--text);
+    font-size: 16px;
+}
+
+.empty-state {
+    margin-top: 40px;
+}
+
+.empty-state ul {
+    padding-left: 20px;
+}
+
+.canvas {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.card h3{
+    margin-top: 0;
+}
+
+pre{
+    background: #020617;
+    padding: 12px;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.error {
+    color: var(--error);
+}
