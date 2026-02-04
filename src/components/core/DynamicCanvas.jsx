@@ -1,11 +1,7 @@
 export default function DynamicCanvas({ prompt }) {
     return (
         <div className="canvas">
-            <div className="card">
-                <h3>Detected Intent</h3>
-                <p>{prompt}</p>
-            </div>
-
+            
             <div className="card">
                 <h3>Auth Flow</h3>
                 <p>Login → Token → Protected API</p>
