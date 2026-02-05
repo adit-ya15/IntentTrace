@@ -7,6 +7,7 @@ import LatencyChartCard from "../components/debug/LatencyChartCard";
 import RequestResponseCard from "../components/debug/RequestResponsePanel";
 import ErrorInsightCard from "../components/debug/ErrorInsightCard";
 import JWTDecoderCard from "../components/debug/JWTDecoderCard";
+import CorsDebugCard from "../components/debug/CorsDebugCard";
 
 export const components: TamboComponent[] = [
   {
@@ -66,6 +67,17 @@ Render ONLY when the intent clearly involves JWT tokens,
 token expiration, or authorization headers.
 This is a deep, secondary debugging tool.
 Never render by default.
+`,
+    propsSchema: z.object({}),
+  },
+  {
+    name: "CorsDebugCard",
+    component: CorsDebugCard,
+    description: `
+Render when the issue involves CORS errors,
+browser-only failures, or requests that work in Postman
+but fail in browsers.
+Do NOT treat this as an authentication issue.
 `,
     propsSchema: z.object({}),
   },
