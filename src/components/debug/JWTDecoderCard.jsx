@@ -19,6 +19,9 @@ export default function JWTDecoderCard() {
 }`}</pre>
             </div>
             <p className="error">❌ Token Expired directly</p>
+            <p className="muted" style={{ marginTop: "12px" }}>
+                Fix: Refresh the token or increase expiration time on the auth server.
+            </p>
         </div>
     );
 }
