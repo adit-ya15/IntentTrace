@@ -8,7 +8,14 @@ This is **not a chatbot**.
 This is **Generative UI for debugging**.
 
 ---
+## 🌐 Live Demo
 
+👉 **Try IntentTrace live:**  
+https://intent-trace.vercel.app
+
+Describe an API issue in plain English and see the UI assemble the right debugging tools instantly.
+
+---
 ## ✨ What makes IntentTrace different?
 
 Traditional tools:
