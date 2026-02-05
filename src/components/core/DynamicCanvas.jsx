@@ -7,7 +7,6 @@ export default function DynamicCanvas({ prompt }) {
   const currentPromptRef = useRef(prompt);
 
   useEffect(() => {
-    // Only send if the prompt has changed
     if (prompt && prompt !== currentPromptRef.current) {
       hasSentRef.current = false;
       currentPromptRef.current = prompt;
@@ -21,25 +20,21 @@ export default function DynamicCanvas({ prompt }) {
 
   const assistantMessages =
     thread?.messages?.filter((m) => m.role === "assistant") || [];
-  const latestAssistantMessage =
-    assistantMessages[assistantMessages.length - 1];
+
+
+  const renderedComponents = assistantMessages
+    .map((m) => m.renderedComponent)
+    .filter(Boolean);
 
   return (
     <div className="canvas">
-      {console.log("DynamicCanvas render:", {
-        thread,
-        assistantMessages,
-        latestAssistantMessage,
-        renderedComponent: latestAssistantMessage?.renderedComponent,
-      })}
-      {latestAssistantMessage?.renderedComponent || (
+      {renderedComponents.length > 0 ? (
+        renderedComponents.map((Component, index) => (
+          <div key={index}>{Component}</div>
+        ))
+      ) : (
         <div className="loading">
-          Generating UI...
-          {latestAssistantMessage?.content && (
-            <div style={{ fontSize: "0.8em", marginTop: "10px", opacity: 0.7 }}>
-              Raw response received: {latestAssistantMessage.content.substring(0, 50)}...
-            </div>
-          )}
+          Generating relevant debugging tools…
         </div>
       )}
     </div>
