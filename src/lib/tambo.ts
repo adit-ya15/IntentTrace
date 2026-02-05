@@ -4,7 +4,7 @@ import { z } from "zod";
 import AuthFlowCard from "../components/debug/AuthFlowCard";
 import EndpointListCard from "../components/debug/EndpointListCard";
 import LatencyChartCard from "../components/debug/LatencyChartCard";
-import RequestResponseCard from "../components/debug/RequestResponsePanel";
+import RequestResponseCard from "../components/debug/RequestResponseCard";
 import ErrorInsightCard from "../components/debug/ErrorInsightCard";
 import JWTDecoderCard from "../components/debug/JWTDecoderCard";
 import CorsDebugCard from "../components/debug/CorsDebugCard";
