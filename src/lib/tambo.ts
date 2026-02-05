@@ -12,43 +12,62 @@ export const components: TamboComponent[] = [
   {
     name: "AuthFlowCard",
     component: AuthFlowCard,
-    description:
-      "Visualize authentication flow and failures. Render when intent includes: Authentication failures, Authorization issues, 401 errors, Login problems.",
+    description: `
+Render FIRST when the issue explicitly involves authentication or authorization.
+Use for login failures, token validation issues, expired tokens,
+or HTTP 401 / 403 responses.
+Do NOT render for CORS or browser-only issues.
+`,
     propsSchema: z.object({}),
   },
   {
     name: "RequestResponseCard",
     component: RequestResponseCard,
-    description:
-      "Display HTTP request and response details. Render when: Any API error is present, Authentication fails, Request debugging is needed.",
+    description: `
+Render AFTER flow-level cards to show concrete evidence.
+Use when debugging API requests, responses, status codes,
+or request payload issues.
+`,
     propsSchema: z.object({}),
   },
   {
     name: "LatencyChartCard",
     component: LatencyChartCard,
-    description:
-      "Show API performance and latency issues. Render when intent includes: Slow APIs, Performance degradation, Latency issues.",
+    description: `
+Render when the intent is related to performance problems,
+slow APIs, latency, or response-time degradation.
+`,
     propsSchema: z.object({}),
   },
   {
     name: "EndpointListCard",
     component: EndpointListCard,
-    description:
-      "List affected endpoints and response times. Render when: Performance debugging is required, Identifying slow APIs is needed.",
+    description: `
+Render alongside performance diagnostics to list
+affected endpoints and their response times.
+`,
     propsSchema: z.object({}),
   },
   {
     name: "ErrorInsightCard",
     component: ErrorInsightCard,
-    description:
-      "Explain possible root causes of an issue. Render ONLY when: An error context exists, Authentication or request failures occur.",
+    description: `
+Render LAST to summarize possible root causes
+after evidence has been shown.
+Never render alone. Never render before evidence cards.
+`,
     propsSchema: z.object({}),
   },
   {
     name: "JWTDecoderCard",
     component: JWTDecoderCard,
-    description:
-      "Deep inspection of JWT tokens. Render ONLY when intent includes: Token expiration, JWT issues, Authorization header problems. Never render by default.",
+    description: `
+Render ONLY when the intent clearly involves JWT tokens,
+token expiration, or authorization headers.
+This is a deep, secondary debugging tool.
+Never render by default.
+`,
     propsSchema: z.object({}),
   },
 ];
+
