@@ -1,37 +1,47 @@
-import AuthFlowCard from "../debug/AuthFlowCard"
-import EndointListCard from "../debug/EndpointListCard"
-import LatencyChartCard from "../debug/LatencyChartCard"
-import RequestResponseCard from "../debug/RequestResponsePanel"
+import { useTambo } from "@tambo-ai/react";
+import { useEffect, useRef } from "react";
 
 export default function DynamicCanvas({ prompt }) {
-    const text = prompt.toLowerCase();
+  const { sendThreadMessage, thread } = useTambo();
+  const hasSentRef = useRef(false);
+  const currentPromptRef = useRef(prompt);
 
-    const isPerformanceIntent = 
-                text.includes("slow") || 
-                text.includes("latency") ||
-                text.includes("performance");
+  useEffect(() => {
+    // Only send if the prompt has changed
+    if (prompt && prompt !== currentPromptRef.current) {
+      hasSentRef.current = false;
+      currentPromptRef.current = prompt;
+    }
 
-    const isAuthIntent = 
-                    text.includes("401") ||
-                    text.includes("login") ||
-                    text.includes("auth") ||
-                    text.includes("token");
-    return (
-        <div className="canvas">
-            
-            {isAuthIntent && (
-                <>
-                    <AuthFlowCard />
-                    <RequestResponseCard />
-                </>
-            )}
+    if (prompt && !hasSentRef.current) {
+      hasSentRef.current = true;
+      sendThreadMessage(prompt);
+    }
+  }, [prompt, sendThreadMessage]);
 
-            {isPerformanceIntent && (
-                <>
-                    <LatencyChartCard />
-                    <EndointListCard />
-                </>
-            )}
+  const assistantMessages =
+    thread?.messages?.filter((m) => m.role === "assistant") || [];
+  const latestAssistantMessage =
+    assistantMessages[assistantMessages.length - 1];
+
+  return (
+    <div className="canvas">
+      {console.log("DynamicCanvas render:", {
+        thread,
+        assistantMessages,
+        latestAssistantMessage,
+        renderedComponent: latestAssistantMessage?.renderedComponent,
+      })}
+      {latestAssistantMessage?.renderedComponent || (
+        <div className="loading">
+          Generating UI...
+          {latestAssistantMessage?.content && (
+            <div style={{ fontSize: "0.8em", marginTop: "10px", opacity: 0.7 }}>
+              Raw response received: {latestAssistantMessage.content.substring(0, 50)}...
+            </div>
+          )}
         </div>
-    )
+      )}
+    </div>
+  );
 }
